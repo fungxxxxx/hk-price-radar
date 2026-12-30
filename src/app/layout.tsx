@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "HK 格價雷達 | 5 大香港網店即時格價 Dashboard",
+  title: "HK 嬰兒用品格價雷達 | 奶粉・尿片・濕紙巾 5 大網店格價",
   description:
-    "一站式搜尋比較惠康 Wellcome、百佳 PNS、萬寧 Mannings、屈臣氏 Watsons 及 CU eShop 價格與 30 日價格走勢。",
+    "專攻香港嬰兒及幼兒產品（奶粉、紙尿片、濕紙巾、嬰兒食品及洗護），比較惠康、百佳 PNS、萬寧、屈臣氏及 CU eShop 價錢與單位價錢。",
 };
 
 export default function RootLayout({

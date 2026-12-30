@@ -2,11 +2,11 @@ export type StoreId = "wellcome" | "pns" | "mannings" | "watsons" | "cuapp";
 
 export type Category =
   | "全部"
-  | "飲品"
-  | "個人護理"
-  | "家居清潔"
-  | "糧油雜貨"
-  | "零食";
+  | "奶粉"
+  | "尿片濕紙巾"
+  | "嬰兒食品"
+  | "洗護清潔"
+  | "餵哺用品";
 
 export type SortKey = "savingsPct" | "savingsAmt" | "lowestPrice" | "name";
 

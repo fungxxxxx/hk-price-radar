@@ -3,6 +3,7 @@ import path from "node:path";
 import {
   buildStoreSearchUrl,
   fetchConsumerCouncilOpenData,
+  isBabyProduct,
   mapOpwCategory,
   OPW_STORE_MAP,
   type OpwProduct,
@@ -30,23 +31,23 @@ const SNAPSHOT_PATH = path.resolve(
   "src/lib/data/price-snapshots.json"
 );
 const MAX_HISTORY_DAYS = 30;
-const MIN_TARGET_STORES = 3; // Include all 3-store and 4-store cross-matched products (~450 items)
+const MIN_TARGET_STORES = 2; // Include all 2-store, 3-store, and 4-store matched baby products
 
 const CU_KEYWORDS = [
-  "維他",
-  "可口可樂",
-  "寶礦力",
-  "Tempo",
-  "滴露",
-  "威露士",
-  "洗髮露",
-  "牙膏",
-  "沐浴露",
-  "出前一丁",
-  "豉油",
-  "卡樂B",
-  "薯片",
-  "朱古力",
+  "奶粉",
+  "尿片",
+  "紙尿褲",
+  "濕紙巾",
+  "嬰兒",
+  "Huggies",
+  "Pampers",
+  "Merries",
+  "美素佳兒",
+  "雅培",
+  "牛欄牌",
+  "貝親",
+  "施巴",
+  "思詩樂",
 ];
 
 function sleep(ms: number) {
@@ -221,7 +222,7 @@ function buildOpwComparison(
 
   const fullTitle =
     brandZh && !nameZh.includes(brandZh) ? `${brandZh} ${nameZh}` : nameZh;
-  const category = mapOpwCategory(item.cat1Name?.["zh-Hant"]);
+  const category = mapOpwCategory(item);
   const { specText, unitQty, unitLabel } = parseSpecAndUnit(nameZh);
 
   const listings: Partial<Record<StoreId, StoreListing>> = {};
@@ -397,11 +398,15 @@ async function main() {
   }
   console.log(`  ✓ CU eShop live offers collected: ${cuOffers.length}`);
 
-  // 3. Build cross-store comparisons (all 3+ store items from OPW + optional CU match)
+  // 3. Build cross-store comparisons (baby products only, 2+ stores from OPW + optional CU match)
+  const babyOpwProducts = opwProducts.filter(isBabyProduct);
+  console.log(
+    `  ✓ Baby/toddler OPW filter matched: ${babyOpwProducts.length} / ${opwProducts.length}`
+  );
   const comparisons: ProductComparison[] = [];
   let cuMatchedCount = 0;
 
-  for (const opw of opwProducts) {
+  for (const opw of babyOpwProducts) {
     const built = buildOpwComparison(
       opw,
       cuOffers,

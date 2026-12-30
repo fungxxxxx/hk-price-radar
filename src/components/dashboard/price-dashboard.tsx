@@ -264,12 +264,12 @@ export function PriceDashboard({
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-xl font-bold tracking-tight sm:text-2xl">
-              HK 格價雷達
+              HK 嬰兒用品格價雷達
             </h1>
             {dataMode === "live" ? (
               <Badge variant="success">
                 <span className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
-                5 店即時真實格價
+                嬰兒用品即時格價
                 {updatedDateHKT ? ` · ${updatedDateHKT} HKT` : ""}
               </Badge>
             ) : (
@@ -280,7 +280,7 @@ export function PriceDashboard({
             )}
           </div>
           <p className="text-xs text-muted-foreground sm:text-sm">
-            搜尋比較惠康、百佳 PNS、萬寧、屈臣氏及 CU eShop 價格與單位價錢
+            專攻奶粉、尿片、濕紙巾、嬰兒食品及洗護 — 比較惠康、百佳 PNS、萬寧、屈臣氏及 CU eShop
           </p>
         </div>
 
@@ -390,7 +390,7 @@ export function PriceDashboard({
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="搜尋產品、品牌或規格（例如：維他、Tempo、可口可樂、洗髮露）..."
+              placeholder="搜尋奶粉、尿片或品牌（例如：雅培、美素佳兒、牛欄牌、Huggies、Pampers、1號）..."
               className="pl-9"
             />
           </div>

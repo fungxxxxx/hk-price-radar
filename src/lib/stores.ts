@@ -61,9 +61,9 @@ export const STORE_MAP: Record<StoreId, StoreMeta> = Object.fromEntries(
 
 export const CATEGORIES: Category[] = [
   "全部",
-  "飲品",
-  "個人護理",
-  "家居清潔",
-  "糧油雜貨",
-  "零食",
+  "奶粉",
+  "尿片濕紙巾",
+  "嬰兒食品",
+  "洗護清潔",
+  "餵哺用品",
 ];

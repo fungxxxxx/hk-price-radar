@@ -39,21 +39,111 @@ export const OPW_STORE_MAP: Record<string, StoreId> = {
   WATSONS: "watsons",
 };
 
-export function mapOpwCategory(cat1Zh?: string): Exclude<Category, "全部"> {
-  const c = cat1Zh ?? "";
-  if (c.includes("飲品") || c.includes("酒類") || c.includes("奶類")) {
-    return "飲品";
+const BABY_INCLUDE_KEYWORDS = [
+  "奶粉",
+  "嬰兒",
+  "嬰幼兒",
+  "寶寶",
+  "幼兒",
+  "幼童",
+  "尿片",
+  "紙尿",
+  "學習褲",
+  "奶瓶",
+  "奶嘴",
+  "奶樽",
+  "濕紙巾",
+  "柔濕巾",
+  "施巴",
+  "思詩樂",
+  "妙而舒",
+  "幫寶適",
+  "好奇",
+  "pampers",
+  "huggies",
+  "merries",
+  "moony",
+  "mustela",
+  "aptamil",
+  "friso",
+  "enfamil",
+  "illuma",
+  "similac",
+  "pigeon",
+  "貝親",
+  "nuk",
+];
+
+const ADULT_EXCLUDE_KEYWORDS = [
+  "成人奶粉",
+  "成人紙尿",
+  "成人尿片",
+  "長者",
+  "中老年",
+  "adult",
+];
+
+export function isBabyProduct(item: OpwProduct): boolean {
+  const c1 = item.cat1Name?.["zh-Hant"] ?? "";
+  const c2 = item.cat2Name?.["zh-Hant"] ?? "";
+  const c3 = item.cat3Name?.["zh-Hant"] ?? "";
+  const name = item.name?.["zh-Hant"] ?? "";
+  const brand = item.brand?.["zh-Hant"] ?? "";
+  const full = `${c1} ${c2} ${c3} ${brand} ${name}`.toLowerCase();
+
+  if (ADULT_EXCLUDE_KEYWORDS.some((kw) => full.includes(kw))) {
+    return false;
   }
-  if (c.includes("個人護理") || c.includes("嬰兒") || c.includes("奶粉")) {
-    return "個人護理";
+
+  return BABY_INCLUDE_KEYWORDS.some((kw) => full.includes(kw.toLowerCase()));
+}
+
+export function mapOpwCategory(item: OpwProduct): Exclude<Category, "全部"> {
+  const c1 = item.cat1Name?.["zh-Hant"] ?? "";
+  const c2 = item.cat2Name?.["zh-Hant"] ?? "";
+  const c3 = item.cat3Name?.["zh-Hant"] ?? "";
+  const name = item.name?.["zh-Hant"] ?? "";
+  const full = `${c1} ${c2} ${c3} ${name}`.toLowerCase();
+
+  if (c2.includes("奶粉") || full.includes("奶粉") || full.includes("formula")) {
+    return "奶粉";
   }
-  if (c.includes("家居用品")) {
-    return "家居清潔";
+  if (
+    full.includes("尿片") ||
+    full.includes("紙尿") ||
+    full.includes("學習褲") ||
+    full.includes("濕紙巾") ||
+    full.includes("柔濕巾") ||
+    full.includes("wipes") ||
+    full.includes("diaper") ||
+    full.includes("huggies") ||
+    full.includes("pampers") ||
+    full.includes("merries")
+  ) {
+    return "尿片濕紙巾";
   }
-  if (c.includes("糖果") || c.includes("餅乾") || c.includes("小食")) {
-    return "零食";
+  if (
+    c2.includes("食品") ||
+    full.includes("米糊") ||
+    full.includes("果蓉") ||
+    full.includes("菓蓉") ||
+    full.includes("餅") ||
+    full.includes("麵") ||
+    full.includes("粥")
+  ) {
+    return "嬰兒食品";
   }
-  return "糧油雜貨";
+  if (
+    full.includes("奶瓶") ||
+    full.includes("奶嘴") ||
+    full.includes("奶樽") ||
+    full.includes("棉花") ||
+    full.includes("棉棒") ||
+    full.includes("思詩樂")
+  ) {
+    return "餵哺用品";
+  }
+  return "洗護清潔";
 }
 
 export function buildStoreSearchUrl(store: StoreId, query: string): string {
@@ -75,7 +165,6 @@ export function buildStoreSearchUrl(store: StoreId, query: string): string {
 /**
  * Fetch official daily open data from the Hong Kong Consumer Council
  * Online Price Watch (網上價格一覽通).
- * Covers Wellcome, PARKnSHOP (PNS), Mannings, and Watsons with canonical product IDs.
  */
 export async function fetchConsumerCouncilOpenData(): Promise<OpwProduct[]> {
   const res = await fetch(OPW_OPEN_DATA_URL, {
