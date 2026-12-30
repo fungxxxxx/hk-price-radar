@@ -1,0 +1,108 @@
+// Prisma Schema for HK Price Radar
+// Supports PostgreSQL (Supabase / Neon / Cloud SQL / self-hosted)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum StoreId {
+  wellcome
+  pns
+  mannings
+  watsons
+  cuapp
+}
+
+model Product {
+  id         String         @id @default(uuid()) @db.Uuid
+  slug       String         @unique
+  barcodeEan String?        @unique @map("barcode_ean")
+  name       String
+  nameEn     String?        @map("name_en")
+  brand      String
+  category   String
+  specText   String         @map("spec_text")
+  unitQty    Decimal        @map("unit_qty") @db.Decimal(10, 3)
+  unitLabel  String         @map("unit_label")
+  imageUrl   String?        @map("image_url")
+  createdAt  DateTime       @default(now()) @map("created_at")
+  updatedAt  DateTime       @updatedAt @map("updated_at")
+
+  listings     StoreListing[]
+  priceHistory PriceHistory[]
+  alerts       Alert[]
+
+  @@index([category])
+  @@index([brand])
+  @@map("products")
+}
+
+model StoreListing {
+  id            String         @id @default(uuid()) @db.Uuid
+  productId     String         @map("product_id") @db.Uuid
+  store         StoreId
+  externalSku   String         @map("external_sku")
+  titleRaw      String         @map("title_raw")
+  productUrl    String         @map("product_url")
+  imageUrl      String?        @map("image_url")
+  currentPrice  Decimal        @map("current_price") @db.Decimal(10, 2)
+  originalPrice Decimal?       @map("original_price") @db.Decimal(10, 2)
+  currency      String         @default("HKD") @db.Char(3)
+  inStock       Boolean        @default(true) @map("in_stock")
+  promoTag      String?        @map("promo_tag")
+  memberOnly    Boolean        @default(false) @map("member_only")
+  matchScore    Decimal        @default(1.000) @map("match_score") @db.Decimal(4, 3)
+  rawPayload    Json?          @map("raw_payload")
+  lastCheckedAt DateTime       @default(now()) @map("last_checked_at")
+  updatedAt     DateTime       @updatedAt @map("updated_at")
+
+  product      Product        @relation(fields: [productId], references: [id], onDelete: Cascade)
+  priceHistory PriceHistory[]
+
+  @@unique([store, externalSku])
+  @@unique([productId, store])
+  @@index([store, currentPrice])
+  @@map("store_listings")
+}
+
+model PriceHistory {
+  id            BigInt   @id @default(autoincrement())
+  listingId     String   @map("listing_id") @db.Uuid
+  productId     String   @map("product_id") @db.Uuid
+  store         StoreId
+  price         Decimal  @db.Decimal(10, 2)
+  originalPrice Decimal? @map("original_price") @db.Decimal(10, 2)
+  inStock       Boolean  @default(true) @map("in_stock")
+  promoTag      String?  @map("promo_tag")
+  recordedAt    DateTime @default(now()) @map("recorded_at")
+
+  listing StoreListing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  product Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, recordedAt(sort: Desc)])
+  @@index([listingId, recordedAt(sort: Desc)])
+  @@map("price_history")
+}
+
+model Alert {
+  id              String    @id @default(uuid()) @db.Uuid
+  productId       String    @map("product_id") @db.Uuid
+  targetPrice     Decimal   @map("target_price") @db.Decimal(10, 2)
+  stores          StoreId[]
+  channel         String    @default("in_app")
+  contactTarget   String?   @map("contact_target")
+  isActive        Boolean   @default(true) @map("is_active")
+  lastTriggeredAt DateTime? @map("last_triggered_at")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, isActive])
+  @@map("alerts")
+}
