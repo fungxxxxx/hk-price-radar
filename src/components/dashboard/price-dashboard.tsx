@@ -27,8 +27,90 @@ import type {
 import { formatHKD } from "@/lib/utils";
 import { ProductModal } from "./product-modal";
 
+const IS_STATIC_EXPORT = process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
+
 interface PriceDashboardProps {
   initialItems: ProductComparison[];
+}
+
+function filterAndSortLocal(
+  source: ProductComparison[],
+  q: string,
+  category: Category,
+  activeStores: StoreId[],
+  sort: SortKey
+): ProductComparison[] {
+  const query = q.trim().toLowerCase();
+  const storeSet = new Set(activeStores);
+
+  const mapped: ProductComparison[] = [];
+  for (const item of source) {
+    if (category !== "全部" && item.product.category !== category) continue;
+    if (query) {
+      const hay = `${item.product.name} ${item.product.nameEn ?? ""} ${item.product.brand} ${item.product.specText} ${item.product.category}`.toLowerCase();
+      if (!hay.includes(query)) continue;
+    }
+
+    const filteredListings: ProductComparison["listings"] = {};
+    for (const s of activeStores) {
+      if (storeSet.has(s) && item.listings[s]) {
+        filteredListings[s] = item.listings[s];
+      }
+    }
+
+    const entries = Object.values(filteredListings).filter(
+      (l): l is NonNullable<typeof l> => l != null
+    );
+    if (entries.length === 0) continue;
+
+    const inStock = entries.filter((e) => e.inStock);
+    const pool = inStock.length > 0 ? inStock : entries;
+    const lowestListing = pool.reduce((a, b) =>
+      a.currentPrice <= b.currentPrice ? a : b
+    );
+    const highestListing = entries.reduce((a, b) =>
+      a.currentPrice >= b.currentPrice ? a : b
+    );
+    const diffAmt = Math.max(
+      0,
+      highestListing.currentPrice - lowestListing.currentPrice
+    );
+    const diffPct =
+      highestListing.currentPrice > 0
+        ? Math.round((diffAmt / highestListing.currentPrice) * 100)
+        : 0;
+
+    mapped.push({
+      ...item,
+      listings: filteredListings,
+      lowestListing,
+      highestListing,
+      diffAmt,
+      diffPct,
+      unitPrice: Number(
+        (lowestListing.currentPrice / item.product.unitQty).toFixed(2)
+      ),
+    });
+  }
+
+  mapped.sort((a, b) => {
+    switch (sort) {
+      case "savingsAmt":
+        return b.diffAmt - a.diffAmt;
+      case "lowestPrice":
+        return (
+          (a.lowestListing?.currentPrice ?? 999999) -
+          (b.lowestListing?.currentPrice ?? 999999)
+        );
+      case "name":
+        return a.product.name.localeCompare(b.product.name, "zh-Hant");
+      case "savingsPct":
+      default:
+        return b.diffPct - a.diffPct;
+    }
+  });
+
+  return mapped;
 }
 
 export function PriceDashboard({ initialItems }: PriceDashboardProps) {
@@ -43,6 +125,16 @@ export function PriceDashboard({ initialItems }: PriceDashboardProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [alerts, setAlerts] = useState<Record<string, number>>({});
 
+  useEffect(() => {
+    if (!IS_STATIC_EXPORT) return;
+    try {
+      const raw = window.localStorage.getItem("hk_price_radar_alerts");
+      if (raw) setAlerts(JSON.parse(raw) as Record<string, number>);
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
   const fetchResults = useCallback(
     async (
       nextQ: string,
@@ -50,6 +142,19 @@ export function PriceDashboard({ initialItems }: PriceDashboardProps) {
       nextStores: StoreId[],
       nextSort: SortKey
     ) => {
+      if (IS_STATIC_EXPORT) {
+        setItems(
+          filterAndSortLocal(
+            initialItems,
+            nextQ,
+            nextCategory,
+            nextStores,
+            nextSort
+          )
+        );
+        return;
+      }
+
       setLoading(true);
       try {
         const params = new URLSearchParams();
@@ -65,14 +170,14 @@ export function PriceDashboard({ initialItems }: PriceDashboardProps) {
         setLoading(false);
       }
     },
-    []
+    [initialItems]
   );
 
-  // Debounced search hitting /api/search adapter layer
+  // Debounced search hitting /api/search (or local dataset on GitHub Pages)
   useEffect(() => {
     const timer = setTimeout(() => {
       void fetchResults(query, category, activeStores, sort);
-    }, 180);
+    }, IS_STATIC_EXPORT ? 0 : 180);
     return () => clearTimeout(timer);
   }, [query, category, activeStores, sort, fetchResults]);
 
@@ -106,6 +211,22 @@ export function PriceDashboard({ initialItems }: PriceDashboardProps) {
   );
 
   const handleSaveAlert = async (productId: string, targetPrice: number) => {
+    if (IS_STATIC_EXPORT) {
+      setAlerts((prev) => {
+        const next = { ...prev, [productId]: targetPrice };
+        try {
+          window.localStorage.setItem(
+            "hk_price_radar_alerts",
+            JSON.stringify(next)
+          );
+        } catch {
+          // ignore storage errors
+        }
+        return next;
+      });
+      return;
+    }
+
     const res = await fetch("/api/alerts", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
