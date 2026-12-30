@@ -1,0 +1,66 @@
+name: Daily Price Update
+
+on:
+  schedule:
+    # Runs every day at 08:00 HKT (00:00 UTC)
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run without committing updated snapshot JSON"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-price-update
+  cancel-in-progress: false
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run price snapshot updater
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            npm run update-prices -- --dry-run
+          else
+            npm run update-prices
+          fi
+
+      - name: Commit and push updated snapshot
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git diff --quiet -- src/lib/data/price-snapshots.json && [ -z "$(git ls-files --others --exclude-standard src/lib/data/price-snapshots.json)" ]; then
+            echo "No price snapshot changes detected."
+            exit 0
+          fi
+
+          TODAY_HKT=$(TZ=Asia/Hong_Kong date +%F)
+          git add src/lib/data/price-snapshots.json
+          git commit -m "chore(prices): daily snapshot ${TODAY_HKT}"
+          git push origin main

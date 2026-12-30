@@ -1,0 +1,1614 @@
+{
+  "updatedAt": "2026-12-30T05:07:17.728Z",
+  "updatedDateHKT": "2026-12-30",
+  "mode": "demo-cache",
+  "storeCount": 5,
+  "productCount": 9,
+  "adapters": [
+    {
+      "store": "wellcome",
+      "mode": "demo-cache",
+      "ok": true,
+      "lastSyncedAt": "2026-12-30T03:00:00.000Z",
+      "note": "Demo/cache dataset active (swap fetchLiveSearch to enable live ingestion)"
+    },
+    {
+      "store": "pns",
+      "mode": "demo-cache",
+      "ok": true,
+      "lastSyncedAt": "2026-12-30T03:00:00.000Z",
+      "note": "Demo/cache dataset active (swap fetchLiveSearch to enable live ingestion)"
+    },
+    {
+      "store": "mannings",
+      "mode": "demo-cache",
+      "ok": true,
+      "lastSyncedAt": "2026-12-30T03:00:00.000Z",
+      "note": "Demo/cache dataset active (swap fetchLiveSearch to enable live ingestion)"
+    },
+    {
+      "store": "watsons",
+      "mode": "demo-cache",
+      "ok": true,
+      "lastSyncedAt": "2026-12-30T03:00:00.000Z",
+      "note": "Demo/cache dataset active (swap fetchLiveSearch to enable live ingestion)"
+    },
+    {
+      "store": "cuapp",
+      "mode": "demo-cache",
+      "ok": true,
+      "lastSyncedAt": "2026-12-30T03:00:00.000Z",
+      "note": "Demo/cache dataset active (swap fetchLiveSearch to enable live ingestion)"
+    }
+  ],
+  "items": [
+    {
+      "product": {
+        "id": "p3",
+        "slug": "pantene-silky-smooth-shampoo-700ml",
+        "barcodeEan": "4902430721011",
+        "name": "潘婷 乳液修護洗髮露",
+        "nameEn": "Pantene Milky Damage Repair Shampoo",
+        "brand": "Pantene 潘婷",
+        "category": "個人護理",
+        "specText": "700ml",
+        "unitQty": 7,
+        "unitLabel": "100ml"
+      },
+      "listings": {
+        "wellcome": {
+          "id": "wellcome-WEL-103910",
+          "productId": "4902430721011",
+          "store": "wellcome",
+          "externalSku": "WEL-103910",
+          "titleRaw": "潘婷 乳液修護洗髮露 700ml",
+          "productUrl": "https://www.wellcome.com.hk/",
+          "currentPrice": 59.9,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": null,
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "pns": {
+          "id": "pns-PNS-203441",
+          "productId": "4902430721011",
+          "store": "pns",
+          "externalSku": "PNS-203441",
+          "titleRaw": "潘婷 乳液修護洗髮露 700ml",
+          "productUrl": "https://www.pns.hk/zh-hk/",
+          "currentPrice": 56,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": null,
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "mannings": {
+          "id": "mannings-MAN-303772",
+          "productId": "4902430721011",
+          "store": "mannings",
+          "externalSku": "MAN-303772",
+          "titleRaw": "潘婷 乳液修護洗髮露 700ml",
+          "productUrl": "https://www.mannings.com.hk/zh-hant",
+          "currentPrice": 48,
+          "originalPrice": 62,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": "本週激減",
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "watsons": {
+          "id": "watsons-WAT-403112",
+          "productId": "4902430721011",
+          "store": "watsons",
+          "externalSku": "WAT-403112",
+          "titleRaw": "潘婷 乳液修護洗髮露 700ml",
+          "productUrl": "https://www.watsons.com.hk/zh-hk",
+          "currentPrice": 49.9,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": "買2件額外9折",
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "cuapp": {
+          "id": "cuapp-CU-503512",
+          "productId": "4902430721011",
+          "store": "cuapp",
+          "externalSku": "CU-503512",
+          "titleRaw": "潘婷 乳液修護洗髮露 700ml",
+          "productUrl": "https://eshop.cuapp.com/",
+          "currentPrice": 62,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": null,
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        }
+      },
+      "lowestListing": {
+        "id": "mannings-MAN-303772",
+        "productId": "4902430721011",
+        "store": "mannings",
+        "externalSku": "MAN-303772",
+        "titleRaw": "潘婷 乳液修護洗髮露 700ml",
+        "productUrl": "https://www.mannings.com.hk/zh-hant",
+        "currentPrice": 48,
+        "originalPrice": 62,
+        "currency": "HKD",
+        "inStock": true,
+        "promoTag": "本週激減",
+        "memberOnly": false,
+        "matchScore": 1,
+        "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+      },
+      "highestListing": {
+        "id": "cuapp-CU-503512",
+        "productId": "4902430721011",
+        "store": "cuapp",
+        "externalSku": "CU-503512",
+        "titleRaw": "潘婷 乳液修護洗髮露 700ml",
+        "productUrl": "https://eshop.cuapp.com/",
+        "currentPrice": 62,
+        "currency": "HKD",
+        "inStock": true,
+        "promoTag": null,
+        "memberOnly": false,
+        "matchScore": 1,
+        "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+      },
+      "diffAmt": 14,
+      "diffPct": 23,
+      "unitPrice": 6.86,
+      "history": [
+        {
+          "date": "12/01",
+          "recordedAt": "2026-12-01T00:00:00Z",
+          "prices": {
+            "wellcome": 62,
+            "pns": 59.9,
+            "mannings": 56,
+            "watsons": 58,
+            "cuapp": 62
+          }
+        },
+        {
+          "date": "12/08",
+          "recordedAt": "2026-12-08T00:00:00Z",
+          "prices": {
+            "wellcome": 62,
+            "pns": 58,
+            "mannings": 54,
+            "watsons": 55,
+            "cuapp": 62
+          }
+        },
+        {
+          "date": "12/15",
+          "recordedAt": "2026-12-15T00:00:00Z",
+          "prices": {
+            "wellcome": 59.9,
+            "pns": 56,
+            "mannings": 52,
+            "watsons": 52,
+            "cuapp": 62
+          }
+        },
+        {
+          "date": "12/22",
+          "recordedAt": "2026-12-22T00:00:00Z",
+          "prices": {
+            "wellcome": 59.9,
+            "pns": 56,
+            "mannings": 48,
+            "watsons": 49.9,
+            "cuapp": 62
+          }
+        },
+        {
+          "date": "12/30",
+          "recordedAt": "2026-12-30T05:07:17.728Z",
+          "prices": {
+            "wellcome": 59.9,
+            "pns": 56,
+            "mannings": 48,
+            "watsons": 49.9,
+            "cuapp": 62
+          }
+        }
+      ]
+    },
+    {
+      "product": {
+        "id": "p4",
+        "slug": "colgate-total-toothpaste-110g-2",
+        "barcodeEan": "8850006342102",
+        "name": "高露潔 全效專業牙膏",
+        "nameEn": "Colgate Total Toothpaste Twin Pack",
+        "brand": "Colgate 高露潔",
+        "category": "個人護理",
+        "specText": "110g × 2支裝",
+        "unitQty": 2.2,
+        "unitLabel": "100g"
+      },
+      "listings": {
+        "wellcome": {
+          "id": "wellcome-WEL-104122",
+          "productId": "8850006342102",
+          "store": "wellcome",
+          "externalSku": "WEL-104122",
+          "titleRaw": "高露潔 全效專業牙膏 110g × 2支裝",
+          "productUrl": "https://www.wellcome.com.hk/",
+          "currentPrice": 54.9,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": null,
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "pns": {
+          "id": "pns-PNS-204331",
+          "productId": "8850006342102",
+          "store": "pns",
+          "externalSku": "PNS-204331",
+          "titleRaw": "高露潔 全效專業牙膏 110g × 2支裝",
+          "productUrl": "https://www.pns.hk/zh-hk/",
+          "currentPrice": 52,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": null,
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "mannings": {
+          "id": "mannings-MAN-304442",
+          "productId": "8850006342102",
+          "store": "mannings",
+          "externalSku": "MAN-304442",
+          "titleRaw": "高露潔 全效專業牙膏 110g × 2支裝",
+          "productUrl": "https://www.mannings.com.hk/zh-hant",
+          "currentPrice": 49,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": "送牙刷1支",
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "watsons": {
+          "id": "watsons-WAT-404661",
+          "productId": "8850006342102",
+          "store": "watsons",
+          "externalSku": "WAT-404661",
+          "titleRaw": "高露潔 全效專業牙膏 110g × 2支裝",
+          "productUrl": "https://www.watsons.com.hk/zh-hk",
+          "currentPrice": 45.9,
+          "originalPrice": 56,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": "網店限定",
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "cuapp": {
+          "id": "cuapp-CU-504091",
+          "productId": "8850006342102",
+          "store": "cuapp",
+          "externalSku": "CU-504091",
+          "titleRaw": "高露潔 全效專業牙膏 110g × 2支裝",
+          "productUrl": "https://eshop.cuapp.com/",
+          "currentPrice": 58,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": null,
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        }
+      },
+      "lowestListing": {
+        "id": "watsons-WAT-404661",
+        "productId": "8850006342102",
+        "store": "watsons",
+        "externalSku": "WAT-404661",
+        "titleRaw": "高露潔 全效專業牙膏 110g × 2支裝",
+        "productUrl": "https://www.watsons.com.hk/zh-hk",
+        "currentPrice": 45.9,
+        "originalPrice": 56,
+        "currency": "HKD",
+        "inStock": true,
+        "promoTag": "網店限定",
+        "memberOnly": false,
+        "matchScore": 1,
+        "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+      },
+      "highestListing": {
+        "id": "cuapp-CU-504091",
+        "productId": "8850006342102",
+        "store": "cuapp",
+        "externalSku": "CU-504091",
+        "titleRaw": "高露潔 全效專業牙膏 110g × 2支裝",
+        "productUrl": "https://eshop.cuapp.com/",
+        "currentPrice": 58,
+        "currency": "HKD",
+        "inStock": true,
+        "promoTag": null,
+        "memberOnly": false,
+        "matchScore": 1,
+        "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+      },
+      "diffAmt": 12.100000000000001,
+      "diffPct": 21,
+      "unitPrice": 20.86,
+      "history": [
+        {
+          "date": "12/01",
+          "recordedAt": "2026-12-01T00:00:00Z",
+          "prices": {
+            "wellcome": 56,
+            "pns": 55,
+            "mannings": 52,
+            "watsons": 51,
+            "cuapp": 58
+          }
+        },
+        {
+          "date": "12/08",
+          "recordedAt": "2026-12-08T00:00:00Z",
+          "prices": {
+            "wellcome": 54.9,
+            "pns": 54,
+            "mannings": 50,
+            "watsons": 49,
+            "cuapp": 58
+          }
+        },
+        {
+          "date": "12/15",
+          "recordedAt": "2026-12-15T00:00:00Z",
+          "prices": {
+            "wellcome": 54.9,
+            "pns": 52,
+            "mannings": 49,
+            "watsons": 47.9,
+            "cuapp": 58
+          }
+        },
+        {
+          "date": "12/22",
+          "recordedAt": "2026-12-22T00:00:00Z",
+          "prices": {
+            "wellcome": 54.9,
+            "pns": 52,
+            "mannings": 49,
+            "watsons": 45.9,
+            "cuapp": 58
+          }
+        },
+        {
+          "date": "12/30",
+          "recordedAt": "2026-12-30T05:07:17.728Z",
+          "prices": {
+            "wellcome": 54.9,
+            "pns": 52,
+            "mannings": 49,
+            "watsons": 45.9,
+            "cuapp": 58
+          }
+        }
+      ]
+    },
+    {
+      "product": {
+        "id": "p7",
+        "slug": "dettol-laundry-sanitiser-1200ml",
+        "barcodeEan": "4891234001201",
+        "name": "滴露 衣物消毒劑 (清爽松木)",
+        "nameEn": "Dettol Laundry Sanitiser Fresh Pine 1.2L",
+        "brand": "Dettol 滴露",
+        "category": "家居清潔",
+        "specText": "1.2L",
+        "unitQty": 12,
+        "unitLabel": "100ml"
+      },
+      "listings": {
+        "wellcome": {
+          "id": "wellcome-WEL-107119",
+          "productId": "4891234001201",
+          "store": "wellcome",
+          "externalSku": "WEL-107119",
+          "titleRaw": "滴露 衣物消毒劑 (清爽松木) 1.2L",
+          "productUrl": "https://www.wellcome.com.hk/",
+          "currentPrice": 79.9,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": null,
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "pns": {
+          "id": "pns-PNS-207228",
+          "productId": "4891234001201",
+          "store": "pns",
+          "externalSku": "PNS-207228",
+          "titleRaw": "滴露 衣物消毒劑 (清爽松木) 1.2L",
+          "productUrl": "https://www.pns.hk/zh-hk/",
+          "currentPrice": 76.5,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": null,
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "mannings": {
+          "id": "mannings-MAN-307339",
+          "productId": "4891234001201",
+          "store": "mannings",
+          "externalSku": "MAN-307339",
+          "titleRaw": "滴露 衣物消毒劑 (清爽松木) 1.2L",
+          "productUrl": "https://www.mannings.com.hk/zh-hant",
+          "currentPrice": 68,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": "易換購",
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "watsons": {
+          "id": "watsons-WAT-407442",
+          "productId": "4891234001201",
+          "store": "watsons",
+          "externalSku": "WAT-407442",
+          "titleRaw": "滴露 衣物消毒劑 (清爽松木) 1.2L",
+          "productUrl": "https://www.watsons.com.hk/zh-hk",
+          "currentPrice": 66,
+          "originalPrice": 82,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": "屈臣氏會員價",
+          "memberOnly": true,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "cuapp": {
+          "id": "cuapp-CU-507115",
+          "productId": "4891234001201",
+          "store": "cuapp",
+          "externalSku": "CU-507115",
+          "titleRaw": "滴露 衣物消毒劑 (清爽松木) 1.2L",
+          "productUrl": "https://eshop.cuapp.com/",
+          "currentPrice": 82,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": null,
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        }
+      },
+      "lowestListing": {
+        "id": "watsons-WAT-407442",
+        "productId": "4891234001201",
+        "store": "watsons",
+        "externalSku": "WAT-407442",
+        "titleRaw": "滴露 衣物消毒劑 (清爽松木) 1.2L",
+        "productUrl": "https://www.watsons.com.hk/zh-hk",
+        "currentPrice": 66,
+        "originalPrice": 82,
+        "currency": "HKD",
+        "inStock": true,
+        "promoTag": "屈臣氏會員價",
+        "memberOnly": true,
+        "matchScore": 1,
+        "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+      },
+      "highestListing": {
+        "id": "cuapp-CU-507115",
+        "productId": "4891234001201",
+        "store": "cuapp",
+        "externalSku": "CU-507115",
+        "titleRaw": "滴露 衣物消毒劑 (清爽松木) 1.2L",
+        "productUrl": "https://eshop.cuapp.com/",
+        "currentPrice": 82,
+        "currency": "HKD",
+        "inStock": true,
+        "promoTag": null,
+        "memberOnly": false,
+        "matchScore": 1,
+        "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+      },
+      "diffAmt": 16,
+      "diffPct": 20,
+      "unitPrice": 5.5,
+      "history": [
+        {
+          "date": "12/01",
+          "recordedAt": "2026-12-01T00:00:00Z",
+          "prices": {
+            "wellcome": 82,
+            "pns": 80,
+            "mannings": 75,
+            "watsons": 74,
+            "cuapp": 82
+          }
+        },
+        {
+          "date": "12/08",
+          "recordedAt": "2026-12-08T00:00:00Z",
+          "prices": {
+            "wellcome": 80,
+            "pns": 78,
+            "mannings": 72,
+            "watsons": 71,
+            "cuapp": 82
+          }
+        },
+        {
+          "date": "12/15",
+          "recordedAt": "2026-12-15T00:00:00Z",
+          "prices": {
+            "wellcome": 79.9,
+            "pns": 76.5,
+            "mannings": 69,
+            "watsons": 68,
+            "cuapp": 82
+          }
+        },
+        {
+          "date": "12/22",
+          "recordedAt": "2026-12-22T00:00:00Z",
+          "prices": {
+            "wellcome": 79.9,
+            "pns": 76.5,
+            "mannings": 68,
+            "watsons": 66,
+            "cuapp": 82
+          }
+        },
+        {
+          "date": "12/30",
+          "recordedAt": "2026-12-30T05:07:17.728Z",
+          "prices": {
+            "wellcome": 79.9,
+            "pns": 76.5,
+            "mannings": 68,
+            "watsons": 66,
+            "cuapp": 82
+          }
+        }
+      ]
+    },
+    {
+      "product": {
+        "id": "p9",
+        "slug": "la-roche-posay-cicaplast-b5-100ml",
+        "barcodeEan": "3337875816823",
+        "name": "La Roche-Posay B5 修復霜",
+        "nameEn": "La Roche-Posay Cicaplast Baume B5+ 100ml",
+        "brand": "La Roche-Posay",
+        "category": "個人護理",
+        "specText": "100ml",
+        "unitQty": 1,
+        "unitLabel": "100ml"
+      },
+      "listings": {
+        "mannings": {
+          "id": "mannings-MAN-309901",
+          "productId": "3337875816823",
+          "store": "mannings",
+          "externalSku": "MAN-309901",
+          "titleRaw": "La Roche-Posay B5 修復霜 100ml",
+          "productUrl": "https://www.mannings.com.hk/zh-hant",
+          "currentPrice": 185,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": "送小樣",
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "watsons": {
+          "id": "watsons-WAT-409902",
+          "productId": "3337875816823",
+          "store": "watsons",
+          "externalSku": "WAT-409902",
+          "titleRaw": "La Roche-Posay B5 修復霜 100ml",
+          "productUrl": "https://www.watsons.com.hk/zh-hk",
+          "currentPrice": 179,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": "網店88折",
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "cuapp": {
+          "id": "cuapp-CU-509903",
+          "productId": "3337875816823",
+          "store": "cuapp",
+          "externalSku": "CU-509903",
+          "titleRaw": "La Roche-Posay B5 修復霜 100ml",
+          "productUrl": "https://eshop.cuapp.com/",
+          "currentPrice": 148,
+          "originalPrice": 195,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": "平行進口特惠",
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        }
+      },
+      "lowestListing": {
+        "id": "cuapp-CU-509903",
+        "productId": "3337875816823",
+        "store": "cuapp",
+        "externalSku": "CU-509903",
+        "titleRaw": "La Roche-Posay B5 修復霜 100ml",
+        "productUrl": "https://eshop.cuapp.com/",
+        "currentPrice": 148,
+        "originalPrice": 195,
+        "currency": "HKD",
+        "inStock": true,
+        "promoTag": "平行進口特惠",
+        "memberOnly": false,
+        "matchScore": 1,
+        "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+      },
+      "highestListing": {
+        "id": "mannings-MAN-309901",
+        "productId": "3337875816823",
+        "store": "mannings",
+        "externalSku": "MAN-309901",
+        "titleRaw": "La Roche-Posay B5 修復霜 100ml",
+        "productUrl": "https://www.mannings.com.hk/zh-hant",
+        "currentPrice": 185,
+        "currency": "HKD",
+        "inStock": true,
+        "promoTag": "送小樣",
+        "memberOnly": false,
+        "matchScore": 1,
+        "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+      },
+      "diffAmt": 37,
+      "diffPct": 20,
+      "unitPrice": 148,
+      "history": [
+        {
+          "date": "12/01",
+          "recordedAt": "2026-12-01T00:00:00Z",
+          "prices": {
+            "mannings": 195,
+            "watsons": 190,
+            "cuapp": 165
+          }
+        },
+        {
+          "date": "12/08",
+          "recordedAt": "2026-12-08T00:00:00Z",
+          "prices": {
+            "mannings": 192,
+            "watsons": 185,
+            "cuapp": 159
+          }
+        },
+        {
+          "date": "12/15",
+          "recordedAt": "2026-12-15T00:00:00Z",
+          "prices": {
+            "mannings": 188,
+            "watsons": 182,
+            "cuapp": 155
+          }
+        },
+        {
+          "date": "12/22",
+          "recordedAt": "2026-12-22T00:00:00Z",
+          "prices": {
+            "mannings": 185,
+            "watsons": 179,
+            "cuapp": 148
+          }
+        },
+        {
+          "date": "12/30",
+          "recordedAt": "2026-12-30T05:07:17.728Z",
+          "prices": {
+            "mannings": 185,
+            "watsons": 179,
+            "cuapp": 148
+          }
+        }
+      ]
+    },
+    {
+      "product": {
+        "id": "p1",
+        "slug": "vita-lemon-tea-250ml-6",
+        "barcodeEan": "4891028162018",
+        "name": "維他 檸檬茶飲品 (6包裝)",
+        "nameEn": "Vita Lemon Tea 6-Pack",
+        "brand": "Vita 維他",
+        "category": "飲品",
+        "specText": "250ml × 6",
+        "unitQty": 15,
+        "unitLabel": "100ml"
+      },
+      "listings": {
+        "wellcome": {
+          "id": "wellcome-WEL-100231",
+          "productId": "4891028162018",
+          "store": "wellcome",
+          "externalSku": "WEL-100231",
+          "titleRaw": "維他 檸檬茶飲品 (6包裝) 250ml × 6",
+          "productUrl": "https://www.wellcome.com.hk/",
+          "currentPrice": 19.9,
+          "originalPrice": 24.5,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": "yuu會員價",
+          "memberOnly": true,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "pns": {
+          "id": "pns-PNS-200412",
+          "productId": "4891028162018",
+          "store": "pns",
+          "externalSku": "PNS-200412",
+          "titleRaw": "維他 檸檬茶飲品 (6包裝) 250ml × 6",
+          "productUrl": "https://www.pns.hk/zh-hk/",
+          "currentPrice": 21.5,
+          "originalPrice": 24,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": "買2件$39",
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "mannings": {
+          "id": "mannings-MAN-300118",
+          "productId": "4891028162018",
+          "store": "mannings",
+          "externalSku": "MAN-300118",
+          "titleRaw": "維他 檸檬茶飲品 (6包裝) 250ml × 6",
+          "productUrl": "https://www.mannings.com.hk/zh-hant",
+          "currentPrice": 24,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": null,
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "watsons": {
+          "id": "watsons-WAT-400881",
+          "productId": "4891028162018",
+          "store": "watsons",
+          "externalSku": "WAT-400881",
+          "titleRaw": "維他 檸檬茶飲品 (6包裝) 250ml × 6",
+          "productUrl": "https://www.watsons.com.hk/zh-hk",
+          "currentPrice": 23,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": null,
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "cuapp": {
+          "id": "cuapp-CU-500192",
+          "productId": "4891028162018",
+          "store": "cuapp",
+          "externalSku": "CU-500192",
+          "titleRaw": "維他 檸檬茶飲品 (6包裝) 250ml × 6",
+          "productUrl": "https://eshop.cuapp.com/",
+          "currentPrice": 22,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": "限定免運湊單",
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        }
+      },
+      "lowestListing": {
+        "id": "wellcome-WEL-100231",
+        "productId": "4891028162018",
+        "store": "wellcome",
+        "externalSku": "WEL-100231",
+        "titleRaw": "維他 檸檬茶飲品 (6包裝) 250ml × 6",
+        "productUrl": "https://www.wellcome.com.hk/",
+        "currentPrice": 19.9,
+        "originalPrice": 24.5,
+        "currency": "HKD",
+        "inStock": true,
+        "promoTag": "yuu會員價",
+        "memberOnly": true,
+        "matchScore": 1,
+        "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+      },
+      "highestListing": {
+        "id": "mannings-MAN-300118",
+        "productId": "4891028162018",
+        "store": "mannings",
+        "externalSku": "MAN-300118",
+        "titleRaw": "維他 檸檬茶飲品 (6包裝) 250ml × 6",
+        "productUrl": "https://www.mannings.com.hk/zh-hant",
+        "currentPrice": 24,
+        "currency": "HKD",
+        "inStock": true,
+        "promoTag": null,
+        "memberOnly": false,
+        "matchScore": 1,
+        "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+      },
+      "diffAmt": 4.100000000000001,
+      "diffPct": 17,
+      "unitPrice": 1.33,
+      "history": [
+        {
+          "date": "12/01",
+          "recordedAt": "2026-12-01T00:00:00Z",
+          "prices": {
+            "wellcome": 22,
+            "pns": 23.5,
+            "mannings": 24,
+            "watsons": 23.5,
+            "cuapp": 23
+          }
+        },
+        {
+          "date": "12/08",
+          "recordedAt": "2026-12-08T00:00:00Z",
+          "prices": {
+            "wellcome": 21,
+            "pns": 22,
+            "mannings": 24,
+            "watsons": 23,
+            "cuapp": 22.5
+          }
+        },
+        {
+          "date": "12/15",
+          "recordedAt": "2026-12-15T00:00:00Z",
+          "prices": {
+            "wellcome": 20.5,
+            "pns": 20,
+            "mannings": 24,
+            "watsons": 22.5,
+            "cuapp": 22
+          }
+        },
+        {
+          "date": "12/22",
+          "recordedAt": "2026-12-22T00:00:00Z",
+          "prices": {
+            "wellcome": 19.9,
+            "pns": 21.5,
+            "mannings": 24,
+            "watsons": 23,
+            "cuapp": 22
+          }
+        },
+        {
+          "date": "12/30",
+          "recordedAt": "2026-12-30T05:07:17.728Z",
+          "prices": {
+            "wellcome": 19.9,
+            "pns": 21.5,
+            "mannings": 24,
+            "watsons": 23,
+            "cuapp": 22
+          }
+        }
+      ]
+    },
+    {
+      "product": {
+        "id": "p5",
+        "slug": "coca-cola-original-330ml-8",
+        "barcodeEan": "4890008100308",
+        "name": "可口可樂 原味 (高罐裝)",
+        "nameEn": "Coca-Cola Original Can 8-Pack",
+        "brand": "Coca-Cola",
+        "category": "飲品",
+        "specText": "330ml × 8罐",
+        "unitQty": 26.4,
+        "unitLabel": "100ml"
+      },
+      "listings": {
+        "wellcome": {
+          "id": "wellcome-WEL-105221",
+          "productId": "4890008100308",
+          "store": "wellcome",
+          "externalSku": "WEL-105221",
+          "titleRaw": "可口可樂 原味 (高罐裝) 330ml × 8罐",
+          "productUrl": "https://www.wellcome.com.hk/",
+          "currentPrice": 32.9,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": "加$5換購",
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "pns": {
+          "id": "pns-PNS-205190",
+          "productId": "4890008100308",
+          "store": "pns",
+          "externalSku": "PNS-205190",
+          "titleRaw": "可口可樂 原味 (高罐裝) 330ml × 8罐",
+          "productUrl": "https://www.pns.hk/zh-hk/",
+          "currentPrice": 31.5,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": "滿$150送貨",
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "mannings": {
+          "id": "mannings-MAN-305302",
+          "productId": "4890008100308",
+          "store": "mannings",
+          "externalSku": "MAN-305302",
+          "titleRaw": "可口可樂 原味 (高罐裝) 330ml × 8罐",
+          "productUrl": "https://www.mannings.com.hk/zh-hant",
+          "currentPrice": 36,
+          "currency": "HKD",
+          "inStock": false,
+          "promoTag": null,
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "watsons": {
+          "id": "watsons-WAT-405118",
+          "productId": "4890008100308",
+          "store": "watsons",
+          "externalSku": "WAT-405118",
+          "titleRaw": "可口可樂 原味 (高罐裝) 330ml × 8罐",
+          "productUrl": "https://www.watsons.com.hk/zh-hk",
+          "currentPrice": 34.5,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": null,
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "cuapp": {
+          "id": "cuapp-CU-505772",
+          "productId": "4890008100308",
+          "store": "cuapp",
+          "externalSku": "CU-505772",
+          "titleRaw": "可口可樂 原味 (高罐裝) 330ml × 8罐",
+          "productUrl": "https://eshop.cuapp.com/",
+          "currentPrice": 29.9,
+          "originalPrice": 36,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": "快閃限量",
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        }
+      },
+      "lowestListing": {
+        "id": "cuapp-CU-505772",
+        "productId": "4890008100308",
+        "store": "cuapp",
+        "externalSku": "CU-505772",
+        "titleRaw": "可口可樂 原味 (高罐裝) 330ml × 8罐",
+        "productUrl": "https://eshop.cuapp.com/",
+        "currentPrice": 29.9,
+        "originalPrice": 36,
+        "currency": "HKD",
+        "inStock": true,
+        "promoTag": "快閃限量",
+        "memberOnly": false,
+        "matchScore": 1,
+        "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+      },
+      "highestListing": {
+        "id": "mannings-MAN-305302",
+        "productId": "4890008100308",
+        "store": "mannings",
+        "externalSku": "MAN-305302",
+        "titleRaw": "可口可樂 原味 (高罐裝) 330ml × 8罐",
+        "productUrl": "https://www.mannings.com.hk/zh-hant",
+        "currentPrice": 36,
+        "currency": "HKD",
+        "inStock": false,
+        "promoTag": null,
+        "memberOnly": false,
+        "matchScore": 1,
+        "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+      },
+      "diffAmt": 6.100000000000001,
+      "diffPct": 17,
+      "unitPrice": 1.13,
+      "history": [
+        {
+          "date": "12/01",
+          "recordedAt": "2026-12-01T00:00:00Z",
+          "prices": {
+            "wellcome": 35,
+            "pns": 34,
+            "mannings": 36,
+            "watsons": 35,
+            "cuapp": 34
+          }
+        },
+        {
+          "date": "12/08",
+          "recordedAt": "2026-12-08T00:00:00Z",
+          "prices": {
+            "wellcome": 33.9,
+            "pns": 32.5,
+            "mannings": 36,
+            "watsons": 34.5,
+            "cuapp": 33
+          }
+        },
+        {
+          "date": "12/15",
+          "recordedAt": "2026-12-15T00:00:00Z",
+          "prices": {
+            "wellcome": 32.9,
+            "pns": 32,
+            "mannings": 36,
+            "watsons": 34.5,
+            "cuapp": 31.9
+          }
+        },
+        {
+          "date": "12/22",
+          "recordedAt": "2026-12-22T00:00:00Z",
+          "prices": {
+            "wellcome": 32.9,
+            "pns": 31.5,
+            "mannings": 36,
+            "watsons": 34.5,
+            "cuapp": 29.9
+          }
+        },
+        {
+          "date": "12/30",
+          "recordedAt": "2026-12-30T05:07:17.728Z",
+          "prices": {
+            "wellcome": 32.9,
+            "pns": 31.5,
+            "mannings": 36,
+            "watsons": 34.5,
+            "cuapp": 29.9
+          }
+        }
+      ]
+    },
+    {
+      "product": {
+        "id": "p8",
+        "slug": "calbee-jagabee-original-5p",
+        "barcodeEan": "4901330645123",
+        "name": "卡樂B 宅卡B 原味薯條",
+        "nameEn": "Calbee Jagabee Original Potato Sticks",
+        "brand": "Calbee 卡樂B",
+        "category": "零食",
+        "specText": "18g × 5小包",
+        "unitQty": 5,
+        "unitLabel": "包"
+      },
+      "listings": {
+        "wellcome": {
+          "id": "wellcome-WEL-108901",
+          "productId": "4901330645123",
+          "store": "wellcome",
+          "externalSku": "WEL-108901",
+          "titleRaw": "卡樂B 宅卡B 原味薯條 18g × 5小包",
+          "productUrl": "https://www.wellcome.com.hk/",
+          "currentPrice": 24.5,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": "2件$45",
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "pns": {
+          "id": "pns-PNS-208112",
+          "productId": "4901330645123",
+          "store": "pns",
+          "externalSku": "PNS-208112",
+          "titleRaw": "卡樂B 宅卡B 原味薯條 18g × 5小包",
+          "productUrl": "https://www.pns.hk/zh-hk/",
+          "currentPrice": 25.9,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": null,
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "mannings": {
+          "id": "mannings-MAN-308223",
+          "productId": "4901330645123",
+          "store": "mannings",
+          "externalSku": "MAN-308223",
+          "titleRaw": "卡樂B 宅卡B 原味薯條 18g × 5小包",
+          "productUrl": "https://www.mannings.com.hk/zh-hant",
+          "currentPrice": 26,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": null,
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "watsons": {
+          "id": "watsons-WAT-408334",
+          "productId": "4901330645123",
+          "store": "watsons",
+          "externalSku": "WAT-408334",
+          "titleRaw": "卡樂B 宅卡B 原味薯條 18g × 5小包",
+          "productUrl": "https://www.watsons.com.hk/zh-hk",
+          "currentPrice": 23.9,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": "減價",
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "cuapp": {
+          "id": "cuapp-CU-508445",
+          "productId": "4901330645123",
+          "store": "cuapp",
+          "externalSku": "CU-508445",
+          "titleRaw": "卡樂B 宅卡B 原味薯條 18g × 5小包",
+          "productUrl": "https://eshop.cuapp.com/",
+          "currentPrice": 21.5,
+          "originalPrice": 26,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": "日韓直送價",
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        }
+      },
+      "lowestListing": {
+        "id": "cuapp-CU-508445",
+        "productId": "4901330645123",
+        "store": "cuapp",
+        "externalSku": "CU-508445",
+        "titleRaw": "卡樂B 宅卡B 原味薯條 18g × 5小包",
+        "productUrl": "https://eshop.cuapp.com/",
+        "currentPrice": 21.5,
+        "originalPrice": 26,
+        "currency": "HKD",
+        "inStock": true,
+        "promoTag": "日韓直送價",
+        "memberOnly": false,
+        "matchScore": 1,
+        "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+      },
+      "highestListing": {
+        "id": "mannings-MAN-308223",
+        "productId": "4901330645123",
+        "store": "mannings",
+        "externalSku": "MAN-308223",
+        "titleRaw": "卡樂B 宅卡B 原味薯條 18g × 5小包",
+        "productUrl": "https://www.mannings.com.hk/zh-hant",
+        "currentPrice": 26,
+        "currency": "HKD",
+        "inStock": true,
+        "promoTag": null,
+        "memberOnly": false,
+        "matchScore": 1,
+        "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+      },
+      "diffAmt": 4.5,
+      "diffPct": 17,
+      "unitPrice": 4.3,
+      "history": [
+        {
+          "date": "12/01",
+          "recordedAt": "2026-12-01T00:00:00Z",
+          "prices": {
+            "wellcome": 26,
+            "pns": 26.5,
+            "mannings": 26,
+            "watsons": 25,
+            "cuapp": 23.9
+          }
+        },
+        {
+          "date": "12/08",
+          "recordedAt": "2026-12-08T00:00:00Z",
+          "prices": {
+            "wellcome": 25,
+            "pns": 25.9,
+            "mannings": 26,
+            "watsons": 24.5,
+            "cuapp": 22.9
+          }
+        },
+        {
+          "date": "12/15",
+          "recordedAt": "2026-12-15T00:00:00Z",
+          "prices": {
+            "wellcome": 24.5,
+            "pns": 25.9,
+            "mannings": 26,
+            "watsons": 23.9,
+            "cuapp": 22
+          }
+        },
+        {
+          "date": "12/22",
+          "recordedAt": "2026-12-22T00:00:00Z",
+          "prices": {
+            "wellcome": 24.5,
+            "pns": 25.9,
+            "mannings": 26,
+            "watsons": 23.9,
+            "cuapp": 21.5
+          }
+        },
+        {
+          "date": "12/30",
+          "recordedAt": "2026-12-30T05:07:17.728Z",
+          "prices": {
+            "wellcome": 24.5,
+            "pns": 25.9,
+            "mannings": 26,
+            "watsons": 23.9,
+            "cuapp": 21.5
+          }
+        }
+      ]
+    },
+    {
+      "product": {
+        "id": "p2",
+        "slug": "tempo-4ply-toilet-tissue-10",
+        "barcodeEan": "4891234567021",
+        "name": "Tempo 4層衛生紙 (原味)",
+        "nameEn": "Tempo 4-Ply Toilet Tissue Neutral",
+        "brand": "Tempo",
+        "category": "家居清潔",
+        "specText": "10卷裝",
+        "unitQty": 10,
+        "unitLabel": "卷"
+      },
+      "listings": {
+        "wellcome": {
+          "id": "wellcome-WEL-101882",
+          "productId": "4891234567021",
+          "store": "wellcome",
+          "externalSku": "WEL-101882",
+          "titleRaw": "Tempo 4層衛生紙 (原味) 10卷裝",
+          "productUrl": "https://www.wellcome.com.hk/",
+          "currentPrice": 42.9,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": null,
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "pns": {
+          "id": "pns-PNS-202914",
+          "productId": "4891234567021",
+          "store": "pns",
+          "externalSku": "PNS-202914",
+          "titleRaw": "Tempo 4層衛生紙 (原味) 10卷裝",
+          "productUrl": "https://www.pns.hk/zh-hk/",
+          "currentPrice": 38.9,
+          "originalPrice": 45,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": "易賞錢特價",
+          "memberOnly": true,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "mannings": {
+          "id": "mannings-MAN-301224",
+          "productId": "4891234567021",
+          "store": "mannings",
+          "externalSku": "MAN-301224",
+          "titleRaw": "Tempo 4層衛生紙 (原味) 10卷裝",
+          "productUrl": "https://www.mannings.com.hk/zh-hant",
+          "currentPrice": 44,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": "滿$188送現金券",
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "watsons": {
+          "id": "watsons-WAT-401330",
+          "productId": "4891234567021",
+          "store": "watsons",
+          "externalSku": "WAT-401330",
+          "titleRaw": "Tempo 4層衛生紙 (原味) 10卷裝",
+          "productUrl": "https://www.watsons.com.hk/zh-hk",
+          "currentPrice": 41.5,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": null,
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "cuapp": {
+          "id": "cuapp-CU-501882",
+          "productId": "4891234567021",
+          "store": "cuapp",
+          "externalSku": "CU-501882",
+          "titleRaw": "Tempo 4層衛生紙 (原味) 10卷裝",
+          "productUrl": "https://eshop.cuapp.com/",
+          "currentPrice": 46,
+          "currency": "HKD",
+          "inStock": false,
+          "promoTag": "暫時缺貨",
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        }
+      },
+      "lowestListing": {
+        "id": "pns-PNS-202914",
+        "productId": "4891234567021",
+        "store": "pns",
+        "externalSku": "PNS-202914",
+        "titleRaw": "Tempo 4層衛生紙 (原味) 10卷裝",
+        "productUrl": "https://www.pns.hk/zh-hk/",
+        "currentPrice": 38.9,
+        "originalPrice": 45,
+        "currency": "HKD",
+        "inStock": true,
+        "promoTag": "易賞錢特價",
+        "memberOnly": true,
+        "matchScore": 1,
+        "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+      },
+      "highestListing": {
+        "id": "cuapp-CU-501882",
+        "productId": "4891234567021",
+        "store": "cuapp",
+        "externalSku": "CU-501882",
+        "titleRaw": "Tempo 4層衛生紙 (原味) 10卷裝",
+        "productUrl": "https://eshop.cuapp.com/",
+        "currentPrice": 46,
+        "currency": "HKD",
+        "inStock": false,
+        "promoTag": "暫時缺貨",
+        "memberOnly": false,
+        "matchScore": 1,
+        "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+      },
+      "diffAmt": 7.100000000000001,
+      "diffPct": 15,
+      "unitPrice": 3.89,
+      "history": [
+        {
+          "date": "12/01",
+          "recordedAt": "2026-12-01T00:00:00Z",
+          "prices": {
+            "wellcome": 45,
+            "pns": 43.9,
+            "mannings": 46,
+            "watsons": 44,
+            "cuapp": 46
+          }
+        },
+        {
+          "date": "12/08",
+          "recordedAt": "2026-12-08T00:00:00Z",
+          "prices": {
+            "wellcome": 44,
+            "pns": 41.9,
+            "mannings": 45,
+            "watsons": 43,
+            "cuapp": 46
+          }
+        },
+        {
+          "date": "12/15",
+          "recordedAt": "2026-12-15T00:00:00Z",
+          "prices": {
+            "wellcome": 42.9,
+            "pns": 40.5,
+            "mannings": 44,
+            "watsons": 42,
+            "cuapp": 46
+          }
+        },
+        {
+          "date": "12/22",
+          "recordedAt": "2026-12-22T00:00:00Z",
+          "prices": {
+            "wellcome": 42.9,
+            "pns": 39.9,
+            "mannings": 44,
+            "watsons": 41.5,
+            "cuapp": 46
+          }
+        },
+        {
+          "date": "12/30",
+          "recordedAt": "2026-12-30T05:07:17.728Z",
+          "prices": {
+            "wellcome": 42.9,
+            "pns": 38.9,
+            "mannings": 44,
+            "watsons": 41.5,
+            "cuapp": 46
+          }
+        }
+      ]
+    },
+    {
+      "product": {
+        "id": "p6",
+        "slug": "golden-elephant-rice-5kg",
+        "barcodeEan": "4891408005001",
+        "name": "金象牌 頂上茉莉香米",
+        "nameEn": "Golden Elephant Premium Jasmine Rice 5kg",
+        "brand": "金象牌",
+        "category": "糧油雜貨",
+        "specText": "5kg",
+        "unitQty": 5,
+        "unitLabel": "kg"
+      },
+      "listings": {
+        "wellcome": {
+          "id": "wellcome-WEL-106441",
+          "productId": "4891408005001",
+          "store": "wellcome",
+          "externalSku": "WEL-106441",
+          "titleRaw": "金象牌 頂上茉莉香米 5kg",
+          "productUrl": "https://www.wellcome.com.hk/",
+          "currentPrice": 72,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": "yuu 5倍積分",
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "pns": {
+          "id": "pns-PNS-206552",
+          "productId": "4891408005001",
+          "store": "pns",
+          "externalSku": "PNS-206552",
+          "titleRaw": "金象牌 頂上茉莉香米 5kg",
+          "productUrl": "https://www.pns.hk/zh-hk/",
+          "currentPrice": 69.9,
+          "originalPrice": 76,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": "本週必買",
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        },
+        "cuapp": {
+          "id": "cuapp-CU-506812",
+          "productId": "4891408005001",
+          "store": "cuapp",
+          "externalSku": "CU-506812",
+          "titleRaw": "金象牌 頂上茉莉香米 5kg",
+          "productUrl": "https://eshop.cuapp.com/",
+          "currentPrice": 76,
+          "currency": "HKD",
+          "inStock": true,
+          "promoTag": null,
+          "memberOnly": false,
+          "matchScore": 1,
+          "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+        }
+      },
+      "lowestListing": {
+        "id": "pns-PNS-206552",
+        "productId": "4891408005001",
+        "store": "pns",
+        "externalSku": "PNS-206552",
+        "titleRaw": "金象牌 頂上茉莉香米 5kg",
+        "productUrl": "https://www.pns.hk/zh-hk/",
+        "currentPrice": 69.9,
+        "originalPrice": 76,
+        "currency": "HKD",
+        "inStock": true,
+        "promoTag": "本週必買",
+        "memberOnly": false,
+        "matchScore": 1,
+        "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+      },
+      "highestListing": {
+        "id": "cuapp-CU-506812",
+        "productId": "4891408005001",
+        "store": "cuapp",
+        "externalSku": "CU-506812",
+        "titleRaw": "金象牌 頂上茉莉香米 5kg",
+        "productUrl": "https://eshop.cuapp.com/",
+        "currentPrice": 76,
+        "currency": "HKD",
+        "inStock": true,
+        "promoTag": null,
+        "memberOnly": false,
+        "matchScore": 1,
+        "lastCheckedAt": "2026-12-30T03:00:00.000Z"
+      },
+      "diffAmt": 6.099999999999994,
+      "diffPct": 8,
+      "unitPrice": 13.98,
+      "history": [
+        {
+          "date": "12/01",
+          "recordedAt": "2026-12-01T00:00:00Z",
+          "prices": {
+            "wellcome": 76,
+            "pns": 75,
+            "cuapp": 78
+          }
+        },
+        {
+          "date": "12/08",
+          "recordedAt": "2026-12-08T00:00:00Z",
+          "prices": {
+            "wellcome": 74,
+            "pns": 73,
+            "cuapp": 77
+          }
+        },
+        {
+          "date": "12/15",
+          "recordedAt": "2026-12-15T00:00:00Z",
+          "prices": {
+            "wellcome": 73,
+            "pns": 71,
+            "cuapp": 76
+          }
+        },
+        {
+          "date": "12/22",
+          "recordedAt": "2026-12-22T00:00:00Z",
+          "prices": {
+            "wellcome": 72,
+            "pns": 69.9,
+            "cuapp": 76
+          }
+        },
+        {
+          "date": "12/30",
+          "recordedAt": "2026-12-30T05:07:17.728Z",
+          "prices": {
+            "wellcome": 72,
+            "pns": 69.9,
+            "cuapp": 76
+          }
+        }
+      ]
+    }
+  ]
+}
