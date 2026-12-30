@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "update-prices": "tsx scripts/update-prices.ts"
+    "update-prices": "tsx scripts/update-prices.ts",
+    "test:live-adapters": "tsx scripts/test-live-adapters.ts"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

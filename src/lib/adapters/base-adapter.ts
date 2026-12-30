@@ -15,7 +15,9 @@ import {
  */
 export abstract class BaseStoreAdapter implements StoreAdapter {
   abstract readonly storeId: StoreId;
-  readonly mode: "demo-cache" | "live-api" | "playwright" = "demo-cache";
+  get mode(): "demo-cache" | "live-api" | "playwright" {
+    return "demo-cache";
+  }
 
   /** Override in subclass when connecting live retailer endpoints. */
   protected async fetchLiveSearch(
