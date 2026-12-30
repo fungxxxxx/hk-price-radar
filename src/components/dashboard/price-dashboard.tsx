@@ -17,6 +17,7 @@ import { NumberTicker } from "@/components/magicui/number-ticker";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import type { AdapterHealth } from "@/lib/adapters/types";
 import { CATEGORIES, STORES, STORE_IDS } from "@/lib/stores";
 import type {
   Category,
@@ -31,6 +32,9 @@ const IS_STATIC_EXPORT = process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
 
 interface PriceDashboardProps {
   initialItems: ProductComparison[];
+  dataMode?: "demo-cache" | "live";
+  updatedDateHKT?: string;
+  adapterStatuses?: AdapterHealth[];
 }
 
 function filterAndSortLocal(
@@ -113,12 +117,19 @@ function filterAndSortLocal(
   return mapped;
 }
 
-export function PriceDashboard({ initialItems }: PriceDashboardProps) {
+export function PriceDashboard({
+  initialItems,
+  dataMode = "demo-cache",
+  updatedDateHKT,
+  adapterStatuses,
+}: PriceDashboardProps) {
   const [items, setItems] = useState<ProductComparison[]>(initialItems);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<Category>("全部");
   const [activeStores, setActiveStores] = useState<StoreId[]>(STORE_IDS);
-  const [sort, setSort] = useState<SortKey>("savingsPct");
+  const [sort, setSort] = useState<SortKey>(
+    dataMode === "live" ? "lowestPrice" : "savingsPct"
+  );
   const [view, setView] = useState<"grid" | "table">("grid");
   const [showMobileFilters, setShowMobileFilters] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -257,10 +268,18 @@ export function PriceDashboard({ initialItems }: PriceDashboardProps) {
             <h1 className="text-xl font-bold tracking-tight sm:text-2xl">
               HK 格價雷達
             </h1>
-            <Badge variant="warning">
-              <span className="h-1.5 w-1.5 rounded-full bg-warning animate-pulse" />
-              示範／快取數據 (Adapter 架構)
-            </Badge>
+            {dataMode === "live" ? (
+              <Badge variant="success">
+                <span className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
+                CU eShop 即時真實數據
+                {updatedDateHKT ? ` · ${updatedDateHKT} HKT` : ""}
+              </Badge>
+            ) : (
+              <Badge variant="warning">
+                <span className="h-1.5 w-1.5 rounded-full bg-warning animate-pulse" />
+                示範／快取數據 (Adapter 架構)
+              </Badge>
+            )}
           </div>
           <p className="text-xs text-muted-foreground sm:text-sm">
             搜尋比較惠康、百佳 PNS、萬寧、屈臣氏及 CU eShop 價格與單位價錢
@@ -716,36 +735,46 @@ export function PriceDashboard({ initialItems }: PriceDashboardProps) {
       <footer className="space-y-3 rounded-xl border border-border bg-card p-4">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <span className="font-semibold uppercase tracking-wide text-muted-foreground">
-            5 大網店 Adapter 狀態 (demo-cache 模式)
+            5 大網店 Adapter 狀態
+            {updatedDateHKT ? ` · 更新於 ${updatedDateHKT} HKT` : ""}
           </span>
           <span className="text-muted-foreground">
             Next.js · Tailwind v4 · shadcn/ui · Motion · Magic UI · Cult/UI
           </span>
         </div>
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
-          {STORES.map((s) => (
-            <a
-              key={s.id}
-              href={s.baseUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-between gap-2 rounded-lg border border-border bg-background p-2.5 transition hover:border-primary"
-            >
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5 text-xs font-medium">
-                  <span
-                    className="h-2 w-2 shrink-0 rounded-full"
-                    style={{ backgroundColor: s.color }}
-                  />
-                  <span className="truncate">{s.name}</span>
+          {STORES.map((s) => {
+            const status = adapterStatuses?.find((a) => a.store === s.id);
+            const isLive = status?.mode === "live-api" && status.ok;
+            return (
+              <a
+                key={s.id}
+                href={s.baseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between gap-2 rounded-lg border border-border bg-background p-2.5 transition hover:border-primary"
+              >
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5 text-xs font-medium">
+                    <span
+                      className="h-2 w-2 shrink-0 rounded-full"
+                      style={{ backgroundColor: s.color }}
+                    />
+                    <span className="truncate">{s.name}</span>
+                  </div>
+                  <div className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
+                    <span
+                      className={isLive ? "font-medium text-success" : "text-muted-foreground"}
+                    >
+                      {isLive ? "live-api" : "待接入"}
+                    </span>
+                    <span className="truncate">· {s.domain}</span>
+                  </div>
                 </div>
-                <div className="mt-0.5 truncate text-xs text-muted-foreground">
-                  {s.domain}
-                </div>
-              </div>
-              <ExternalLink className="h-3.5 w-3.5 shrink-0 text-primary" />
-            </a>
-          ))}
+                <ExternalLink className="h-3.5 w-3.5 shrink-0 text-primary" />
+              </a>
+            );
+          })}
         </div>
       </footer>
 
