@@ -127,9 +127,7 @@ export function PriceDashboard({
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<Category>("全部");
   const [activeStores, setActiveStores] = useState<StoreId[]>(STORE_IDS);
-  const [sort, setSort] = useState<SortKey>(
-    dataMode === "live" ? "lowestPrice" : "savingsPct"
-  );
+  const [sort, setSort] = useState<SortKey>("savingsPct");
   const [view, setView] = useState<"grid" | "table">("grid");
   const [showMobileFilters, setShowMobileFilters] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -271,7 +269,7 @@ export function PriceDashboard({
             {dataMode === "live" ? (
               <Badge variant="success">
                 <span className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
-                CU eShop 即時真實數據
+                5 店即時真實格價
                 {updatedDateHKT ? ` · ${updatedDateHKT} HKT` : ""}
               </Badge>
             ) : (

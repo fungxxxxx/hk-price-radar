@@ -1,10 +1,15 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import {
+  buildStoreSearchUrl,
+  fetchConsumerCouncilOpenData,
+  mapOpwCategory,
+  OPW_STORE_MAP,
+  type OpwProduct,
+} from "../src/lib/adapters/consumer-council";
 import { CuappAdapter } from "../src/lib/adapters/cuapp";
-import { checkAllAdaptersHealth } from "../src/lib/adapters/registry";
 import type { AdapterHealth, RawOffer } from "../src/lib/adapters/types";
 import type {
-  Category,
   ProductComparison,
   StoreId,
   StoreListing,
@@ -25,27 +30,23 @@ const SNAPSHOT_PATH = path.resolve(
   "src/lib/data/price-snapshots.json"
 );
 const MAX_HISTORY_DAYS = 30;
+const MIN_TARGET_STORES = 3; // Include all 3-store and 4-store cross-matched products (~450 items)
 
-const LIVE_QUERIES: Array<{
-  keyword: string;
-  category: Exclude<Category, "全部">;
-  limit: number;
-}> = [
-  { keyword: "維他", category: "飲品", limit: 8 },
-  { keyword: "可口可樂", category: "飲品", limit: 6 },
-  { keyword: "寶礦力", category: "飲品", limit: 4 },
-  { keyword: "Tempo", category: "家居清潔", limit: 6 },
-  { keyword: "滴露", category: "家居清潔", limit: 6 },
-  { keyword: "威露士", category: "家居清潔", limit: 4 },
-  { keyword: "洗髮露", category: "個人護理", limit: 8 },
-  { keyword: "牙膏", category: "個人護理", limit: 6 },
-  { keyword: "沐浴露", category: "個人護理", limit: 6 },
-  { keyword: "出前一丁", category: "糧油雜貨", limit: 6 },
-  { keyword: "豉油", category: "糧油雜貨", limit: 5 },
-  { keyword: "香米", category: "糧油雜貨", limit: 4 },
-  { keyword: "卡樂B", category: "零食", limit: 6 },
-  { keyword: "薯片", category: "零食", limit: 6 },
-  { keyword: "朱古力", category: "零食", limit: 5 },
+const CU_KEYWORDS = [
+  "維他",
+  "可口可樂",
+  "寶礦力",
+  "Tempo",
+  "滴露",
+  "威露士",
+  "洗髮露",
+  "牙膏",
+  "沐浴露",
+  "出前一丁",
+  "豉油",
+  "卡樂B",
+  "薯片",
+  "朱古力",
 ];
 
 function sleep(ms: number) {
@@ -75,19 +76,11 @@ function loadPreviousSnapshot(): DailySnapshotFile | null {
   }
 }
 
-function inferBrand(title: string, fallbackKeyword: string): string {
-  const cleaned = title.replace(/^\[[^\]]+\]\s*/g, "").replace(/^📦\s*/g, "").trim();
-  const token = cleaned.split(/[\s(（]/)[0]?.trim();
-  if (token && token.length >= 2 && token.length <= 18) return token;
-  return fallbackKeyword;
-}
-
 function parseSpecAndUnit(title: string): {
   specText: string;
   unitQty: number;
   unitLabel: string;
 } {
-  // e.g. "(250毫升 x6包)" or "(500毫升)" or "1.2L" or "110g x 2" or "10卷裝"
   const packMatch = title.match(
     /(\d+(?:\.\d+)?)\s*(毫升|ml|ML|公升|L|l|克|g|G|公斤|kg|KG)\s*[x×*]\s*(\d+)/
   );
@@ -170,37 +163,149 @@ function parseSpecAndUnit(title: string): {
   return { specText: "標準裝", unitQty: 1, unitLabel: "件" };
 }
 
-function buildComparisonFromOffer(
-  offer: RawOffer,
-  category: Exclude<Category, "全部">,
-  keyword: string,
+function normalizeMatchText(s: string): string {
+  return s
+    .toLowerCase()
+    .replace(/毫升/g, "ml")
+    .replace(/公升/g, "l")
+    .replace(/公斤/g, "kg")
+    .replace(/克/g, "g")
+    .replace(/[×*]/g, "x")
+    .replace(/[\s()（）\[\]【】\-—_.,/+]/g, "");
+}
+
+function buildSizeSignature(specText: string): string {
+  return specText.toLowerCase().replace(/\s+/g, "").replace("×", "x");
+}
+
+function findMatchingCuOffer(
+  brandZh: string,
+  nameZh: string,
+  specText: string,
+  cuOffers: Array<{ offer: RawOffer; normTitle: string; sig: string }>
+): RawOffer | null {
+  const brandNorm = normalizeMatchText(brandZh);
+  const sig = buildSizeSignature(specText);
+  if (brandNorm.length < 2 || sig === "標準裝") return null;
+
+  // Core tokens from the Chinese product name (ignore spec numbers)
+  const coreName = nameZh
+    .replace(/\([^)]*\)/g, "")
+    .replace(/（[^）]*）/g, "")
+    .replace(/\d+(?:\.\d+)?\s*(?:毫升|ml|ML|公升|L|克|g|公斤|kg|x\s*\d+|卷|包|支)/g, "")
+    .trim();
+  const coreNorm = normalizeMatchText(coreName).slice(0, 6);
+
+  for (const cu of cuOffers) {
+    if (cu.sig !== sig) continue;
+    if (!cu.normTitle.includes(brandNorm)) continue;
+    if (coreNorm.length >= 2 && !cu.normTitle.includes(coreNorm.slice(0, 2))) {
+      continue;
+    }
+    return cu.offer;
+  }
+  return null;
+}
+
+function buildOpwComparison(
+  item: OpwProduct,
+  cuOffers: Array<{ offer: RawOffer; normTitle: string; sig: string }>,
   prev: ProductComparison | undefined,
   label: string,
   nowIso: string
-): ProductComparison {
-  const productId = `cu-${offer.externalSku}`;
-  const { specText, unitQty, unitLabel } = parseSpecAndUnit(offer.titleRaw);
+): { comparison: ProductComparison; matchedCu: boolean } | null {
+  const brandZh = item.brand?.["zh-Hant"]?.trim() || item.brand?.en?.trim() || "";
+  const nameZh = item.name?.["zh-Hant"]?.trim() || item.name?.en?.trim() || "";
+  const nameEn = item.name?.en?.trim();
+  if (!nameZh) return null;
 
-  const listing: StoreListing = {
-    id: `cuapp-${offer.externalSku}`,
-    productId,
-    store: "cuapp",
-    externalSku: offer.externalSku,
-    titleRaw: offer.titleRaw,
-    productUrl: offer.productUrl,
-    currentPrice: offer.currentPrice,
-    originalPrice: offer.originalPrice,
-    currency: "HKD",
-    inStock: offer.inStock,
-    promoTag: offer.promoTag ?? null,
-    memberOnly: offer.memberOnly ?? false,
-    matchScore: 1,
-    lastCheckedAt: offer.checkedAt,
-  };
+  const fullTitle =
+    brandZh && !nameZh.includes(brandZh) ? `${brandZh} ${nameZh}` : nameZh;
+  const category = mapOpwCategory(item.cat1Name?.["zh-Hant"]);
+  const { specText, unitQty, unitLabel } = parseSpecAndUnit(nameZh);
 
-  const listings: Partial<Record<StoreId, StoreListing>> = {
-    cuapp: listing,
-  };
+  const listings: Partial<Record<StoreId, StoreListing>> = {};
+  const offerByCode = new Map<string, string>();
+  for (const off of item.offers ?? []) {
+    const text = off["zh-Hant"]?.trim() || off.en?.trim();
+    if (text) {
+      offerByCode.set(off.supermarketCode, text);
+    }
+  }
+
+  for (const p of item.prices) {
+    const storeId = OPW_STORE_MAP[p.supermarketCode];
+    if (!storeId) continue;
+    const numPrice = Number(p.price);
+    if (!Number.isFinite(numPrice) || numPrice <= 0) continue;
+
+    listings[storeId] = {
+      id: `${storeId}-${item.code}`,
+      productId: item.code,
+      store: storeId,
+      externalSku: item.code,
+      titleRaw: fullTitle,
+      productUrl: buildStoreSearchUrl(storeId, `${brandZh} ${nameZh}`.trim()),
+      currentPrice: numPrice,
+      currency: "HKD",
+      inStock: true,
+      promoTag: offerByCode.get(p.supermarketCode) ?? null,
+      matchScore: 1,
+      lastCheckedAt: nowIso,
+    };
+  }
+
+  const targetCount = Object.keys(listings).length;
+  if (targetCount < MIN_TARGET_STORES) return null;
+
+  // Optional 5th-store enrichment: match live CU eShop offer by brand + spec + keyword
+  let matchedCu = false;
+  const cuOffer = findMatchingCuOffer(brandZh, nameZh, specText, cuOffers);
+  if (cuOffer) {
+    matchedCu = true;
+    listings.cuapp = {
+      id: `cuapp-${cuOffer.externalSku}`,
+      productId: item.code,
+      store: "cuapp",
+      externalSku: cuOffer.externalSku,
+      titleRaw: cuOffer.titleRaw,
+      productUrl: cuOffer.productUrl,
+      currentPrice: cuOffer.currentPrice,
+      currency: "HKD",
+      inStock: cuOffer.inStock,
+      promoTag: cuOffer.promoTag ?? null,
+      matchScore: 0.85,
+      lastCheckedAt: cuOffer.checkedAt,
+    };
+  }
+
+  const entries = Object.values(listings).filter(
+    (l): l is StoreListing => l != null
+  );
+  if (entries.length === 0) return null;
+
+  const inStock = entries.filter((e) => e.inStock);
+  const pool = inStock.length > 0 ? inStock : entries;
+  const lowestListing = pool.reduce((a, b) =>
+    a.currentPrice <= b.currentPrice ? a : b
+  );
+  const highestListing = entries.reduce((a, b) =>
+    a.currentPrice >= b.currentPrice ? a : b
+  );
+  const diffAmt = Number(
+    Math.max(0, highestListing.currentPrice - lowestListing.currentPrice).toFixed(
+      2
+    )
+  );
+  const diffPct =
+    highestListing.currentPrice > 0
+      ? Math.round((diffAmt / highestListing.currentPrice) * 100)
+      : 0;
+
+  const todayPrices: Partial<Record<StoreId, number>> = {};
+  for (const e of entries) {
+    todayPrices[e.store] = e.currentPrice;
+  }
 
   const baseHistory = (prev?.history ?? []).filter(
     (pt) => pt.date !== label && pt.date !== "今日"
@@ -211,30 +316,34 @@ function buildComparisonFromOffer(
     {
       date: label,
       recordedAt: nowIso,
-      prices: { cuapp: offer.currentPrice },
+      prices: todayPrices,
     },
   ].slice(-MAX_HISTORY_DAYS);
 
   return {
-    product: {
-      id: productId,
-      slug: productId,
-      barcodeEan: offer.barcodeEan,
-      name: offer.titleRaw,
-      brand: inferBrand(offer.titleRaw, keyword),
-      category,
-      specText,
-      unitQty,
-      unitLabel,
-      imageUrl: offer.imageUrl,
+    matchedCu,
+    comparison: {
+      product: {
+        id: item.code,
+        slug: item.code.toLowerCase(),
+        barcodeEan: cuOffer?.barcodeEan,
+        name: fullTitle,
+        nameEn: nameEn ? `${brandZh ? `${brandZh} ` : ""}${nameEn}`.trim() : undefined,
+        brand: brandZh || "精選品牌",
+        category,
+        specText,
+        unitQty,
+        unitLabel,
+        imageUrl: cuOffer?.imageUrl,
+      },
+      listings,
+      lowestListing,
+      highestListing,
+      diffAmt,
+      diffPct,
+      unitPrice: Number((lowestListing.currentPrice / unitQty).toFixed(2)),
+      history: nextHistory,
     },
-    listings,
-    lowestListing: listing,
-    highestListing: listing,
-    diffAmt: 0,
-    diffPct: 0,
-    unitPrice: Number((offer.currentPrice / unitQty).toFixed(2)),
-    history: nextHistory,
   };
 }
 
@@ -244,89 +353,136 @@ async function main() {
   const nowIso = now.toISOString();
   const { isoDate, label } = formatDateHKT(now);
 
-  console.log(`[update-prices] Starting LIVE CU eShop refresh (${isoDate} HKT)...`);
+  console.log(
+    `[update-prices] Starting 5-store LIVE refresh (${isoDate} HKT)...`
+  );
 
   const previous = loadPreviousSnapshot();
   const prevByProductId = new Map<string, ProductComparison>(
     (previous?.items ?? []).map((item) => [item.product.id, item])
   );
 
-  const cuapp = new CuappAdapter();
-  const seenSkus = new Set<string>();
-  const mergedItems: ProductComparison[] = [];
-  let failedQueries = 0;
+  // 1. Official HK Consumer Council Open Data (Wellcome, PNS, Mannings, Watsons)
+  const opwProducts = await fetchConsumerCouncilOpenData();
+  console.log(
+    `  ✓ Consumer Council OPW loaded: ${opwProducts.length} canonical products`
+  );
 
-  for (const q of LIVE_QUERIES) {
+  // 2. Live CU eShop enrichment (91APP SSR JSON)
+  const cuapp = new CuappAdapter();
+  const cuSeen = new Set<string>();
+  const cuOffers: Array<{ offer: RawOffer; normTitle: string; sig: string }> = [];
+  let cuOk = true;
+  for (const kw of CU_KEYWORDS) {
     try {
-      const offers = await cuapp.searchLive(q.keyword, q.limit);
-      let added = 0;
-      for (const offer of offers) {
-        if (seenSkus.has(offer.externalSku)) continue;
-        seenSkus.add(offer.externalSku);
-        const prev = prevByProductId.get(`cu-${offer.externalSku}`);
-        mergedItems.push(
-          buildComparisonFromOffer(
-            offer,
-            q.category,
-            q.keyword,
-            prev,
-            label,
-            nowIso
-          )
-        );
-        added++;
+      const list = await cuapp.searchLive(kw, 12);
+      for (const offer of list) {
+        if (cuSeen.has(offer.externalSku)) continue;
+        cuSeen.add(offer.externalSku);
+        const { specText } = parseSpecAndUnit(offer.titleRaw);
+        cuOffers.push({
+          offer,
+          normTitle: normalizeMatchText(offer.titleRaw),
+          sig: buildSizeSignature(specText),
+        });
       }
-      console.log(
-        `  ✓ "${q.keyword}" (${q.category}): fetched ${offers.length}, added ${added}`
-      );
     } catch (err) {
-      failedQueries++;
+      cuOk = false;
       console.warn(
-        `  ! "${q.keyword}" failed:`,
+        `  ! CU eShop "${kw}" failed:`,
         err instanceof Error ? err.message : String(err)
       );
     }
-    await sleep(350);
+    await sleep(250);
   }
+  console.log(`  ✓ CU eShop live offers collected: ${cuOffers.length}`);
 
-  if (mergedItems.length === 0) {
-    throw new Error(
-      "No live products fetched from CU eShop; aborting snapshot overwrite."
+  // 3. Build cross-store comparisons (all 3+ store items from OPW + optional CU match)
+  const comparisons: ProductComparison[] = [];
+  let cuMatchedCount = 0;
+
+  for (const opw of opwProducts) {
+    const built = buildOpwComparison(
+      opw,
+      cuOffers,
+      prevByProductId.get(opw.code),
+      label,
+      nowIso
     );
+    if (!built) continue;
+    if (built.matchedCu) cuMatchedCount++;
+    comparisons.push(built.comparison);
   }
 
-  // Sort by lowest price ascending so daily essentials appear neatly
-  mergedItems.sort(
-    (a, b) =>
-      (a.lowestListing?.currentPrice ?? 999999) -
-      (b.lowestListing?.currentPrice ?? 999999)
-  );
+  // Sort: more stores first, then biggest savings %
+  comparisons.sort((a, b) => {
+    const countDiff =
+      Object.keys(b.listings).length - Object.keys(a.listings).length;
+    if (countDiff !== 0) return countDiff;
+    return b.diffPct - a.diffPct;
+  });
 
-  const adapters = await checkAllAdaptersHealth();
-  const updatedAdapters: AdapterHealth[] = adapters.map((a) =>
-    a.store === "cuapp"
-      ? {
-          store: "cuapp",
-          mode: "live-api",
-          ok: true,
-          lastSyncedAt: nowIso,
-          note: `Live 91APP SalePageList (${mergedItems.length} products, ${failedQueries} failed queries)`,
-        }
-      : a
-  );
+  const storeCounts = {
+    wellcome: comparisons.filter((c) => c.listings.wellcome).length,
+    pns: comparisons.filter((c) => c.listings.pns).length,
+    mannings: comparisons.filter((c) => c.listings.mannings).length,
+    watsons: comparisons.filter((c) => c.listings.watsons).length,
+    cuapp: comparisons.filter((c) => c.listings.cuapp).length,
+  };
+
+  const adapters: AdapterHealth[] = [
+    {
+      store: "wellcome",
+      mode: "live-api",
+      ok: storeCounts.wellcome > 0,
+      lastSyncedAt: nowIso,
+      note: `消委會開放數據 (${storeCounts.wellcome} 件)`,
+    },
+    {
+      store: "pns",
+      mode: "live-api",
+      ok: storeCounts.pns > 0,
+      lastSyncedAt: nowIso,
+      note: `消委會開放數據 (${storeCounts.pns} 件)`,
+    },
+    {
+      store: "mannings",
+      mode: "live-api",
+      ok: storeCounts.mannings > 0,
+      lastSyncedAt: nowIso,
+      note: `消委會開放數據 (${storeCounts.mannings} 件)`,
+    },
+    {
+      store: "watsons",
+      mode: "live-api",
+      ok: storeCounts.watsons > 0,
+      lastSyncedAt: nowIso,
+      note: `消委會開放數據 (${storeCounts.watsons} 件)`,
+    },
+    {
+      store: "cuapp",
+      mode: "live-api",
+      ok: cuOk || cuOffers.length > 0,
+      lastSyncedAt: nowIso,
+      note: `91APP 即時直連 (已配對 ${cuMatchedCount} 件 / 抓到 ${cuOffers.length} 件)`,
+    },
+  ];
 
   const payload: DailySnapshotFile = {
     updatedAt: nowIso,
     updatedDateHKT: isoDate,
     mode: "live",
-    storeCount: 1,
-    productCount: mergedItems.length,
-    adapters: updatedAdapters,
-    items: mergedItems,
+    storeCount: adapters.filter((a) => a.ok).length,
+    productCount: comparisons.length,
+    adapters,
+    items: comparisons,
   };
 
   console.log(
-    `[update-prices] Done: mode=live | liveStores=1/5 (CU eShop) | products=${mergedItems.length} | failedQueries=${failedQueries}`
+    `[update-prices] Done: ${comparisons.length} cross-store products | ` +
+      `Wellcome=${storeCounts.wellcome}, PNS=${storeCounts.pns}, ` +
+      `Mannings=${storeCounts.mannings}, Watsons=${storeCounts.watsons}, ` +
+      `CU eShop matched=${cuMatchedCount}`
   );
 
   if (dryRun) {
@@ -336,13 +492,7 @@ async function main() {
 
   mkdirSync(path.dirname(SNAPSHOT_PATH), { recursive: true });
   writeFileSync(SNAPSHOT_PATH, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
-  console.log(`[update-prices] Wrote live snapshot to ${SNAPSHOT_PATH}`);
-
-  if (process.env.DATABASE_URL) {
-    console.log(
-      "[update-prices] DATABASE_URL detected — hook ready for Prisma/PostgreSQL upsert."
-    );
-  }
+  console.log(`[update-prices] Wrote snapshot to ${SNAPSHOT_PATH}`);
 }
 
 main().catch((err) => {
